@@ -14,7 +14,7 @@ class TweetDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color accent = (tweet['avatarColor'] as Color?) ?? AppColors.primary;
+    final Color accent = (tweet['avatarColor'] as Color?) ?? AppColors.purple;
 
     return Scaffold(
       appBar: AppBar(

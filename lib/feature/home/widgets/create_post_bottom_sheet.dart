@@ -43,7 +43,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                 FilledButton(
                   onPressed: () {},
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: AppColors.purple,
                     foregroundColor: Colors.white,
                   ),
                   child: const Text('Post'),
@@ -72,7 +72,7 @@ class CreatePostBottomSheet extends StatelessWidget {
                         child: const Text(
                           'Everyone can reply',
                           style: TextStyle(
-                            color: AppColors.primary,
+                            color: AppColors.purple,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -164,7 +164,7 @@ class _SheetActionIcon extends StatelessWidget {
       child: Icon(
         icon,
         size: 20,
-        color: AppColors.primary,
+        color: AppColors.purple,
       ),
     );
   }

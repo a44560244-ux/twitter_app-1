@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:twitter_app/feature/home/model/Tweet_model.dart';
 
 import '../../../core/consts/app_colors.dart';
 import '../../../core/consts/app_icons.dart';
@@ -11,7 +12,7 @@ class TweetCard extends StatelessWidget {
     super.key,
   });
 
-  final Map<String, dynamic> tweet;
+  final TweetModel tweet;
   final VoidCallback onTap;
 
   @override
@@ -30,9 +31,9 @@ class TweetCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppAvatar(
-                    label: (tweet['avatar'] as String?) ?? 'T',
+                    label: (tweet.username?[0] ?? ''),
                     backgroundColor:
-                        (tweet['avatarColor'] as Color?) ?? AppColors.primary,
+                         AppColors.purple,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -43,7 +44,7 @@ class TweetCard extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                tweet['name'] as String? ?? '',
+                                tweet.username ?? '',
                                 style: Theme.of(context).textTheme.titleMedium,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -52,12 +53,12 @@ class TweetCard extends StatelessWidget {
                             const Icon(
                               AppIcons.verified,
                               size: 18,
-                              color: AppColors.primary,
+                              color: AppColors.purple,
                             ),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                tweet['handle'] as String? ?? '',
+                              'Handle',
                                 style: Theme.of(context).textTheme.bodySmall,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -66,7 +67,7 @@ class TweetCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          tweet['content'] as String? ?? '',
+                          'description',
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 14),
@@ -75,12 +76,12 @@ class TweetCard extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            color: ((tweet['avatarColor'] as Color?) ??
-                                    AppColors.primary)
-                                .withValues(alpha: 0.12),
+                            color:
+                                    AppColors.purple
+                                ,
                           ),
                           child: Text(
-                            tweet['tagline'] as String? ?? '',
+                            'sms',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -100,19 +101,15 @@ class TweetCard extends StatelessWidget {
                 children: [
                   _ActionStat(
                     icon: AppIcons.comment,
-                    value: tweet['comments'] as String? ?? '0',
-                  ),
-                  _ActionStat(
-                    icon: AppIcons.repost,
-                    value: tweet['reposts'] as String? ?? '0',
+                    value: tweet.likes?.toString()                                ?? '0',
                   ),
                   _ActionStat(
                     icon: AppIcons.like,
-                    value: tweet['likes'] as String? ?? '0',
+                    value: tweet.comment?.toString()                                ?? '0',
                   ),
                   _ActionStat(
                     icon: AppIcons.share,
-                    value: tweet['shares'] as String? ?? '0',
+                    value: tweet.reposts?.toString()                                ?? '0',
                   ),
                 ],
               ),

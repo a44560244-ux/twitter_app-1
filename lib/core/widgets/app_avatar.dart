@@ -6,7 +6,7 @@ class AppAvatar extends StatelessWidget {
   const AppAvatar({
     required this.label,
     super.key,
-    this.backgroundColor = AppColors.primary,
+    this.backgroundColor = AppColors.purple,
   });
 
   final String label;

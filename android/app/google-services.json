@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667977830119",
+    "project_id": "twitter-2c864",
+    "storage_bucket": "twitter-2c864.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667977830119:android:bc3cf0d0fe30cf7fd1dc42",
+        "android_client_info": {
+          "package_name": "com.example.twitter_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1KCg6iGYTPgLmG1dq6v7-LpMLwRPdJeY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
